@@ -17,11 +17,11 @@ Status: proposal sketch, based on one hand-written harness (this repo). Nothing 
 Target: isodate (pure Python, in OSS-Fuzz). The OSS-Fuzz harness fuzzes
 `parse_date` only and checks only for crashes. Mine fuzzes all four parsers,
 allows only the two documented exceptions, and adds a round trip
-(parse, format, parse again, compare). In about 50 s of fuzzing it found 5
+(parse, format, parse again, compare). In about 45 s of fuzzing it found 5
 inputs in 4 distinct bugs (`findings/README.md`):
 
-1. **Every finding was in code the existing harness never calls.** Coverage of
-   the API surface matters more than fuzzing time.
+1. **Three of the four bugs were in code the existing harness never calls.** Here, covering
+   more of the API mattered more than fuzzing for longer.
 2. **Two of the five are wrong *values*, not crashes** (round-trip failures).
    A crash-only harness can't see them. The oracle is where the new bug came from.
 3. **A naive oracle gives false alarms.** isodate's default time format drops

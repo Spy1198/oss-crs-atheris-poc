@@ -34,11 +34,14 @@ Byte 0 of an input picks the parser; the rest is the text. Seeds stay readable
 
 ## Results
 
-Five runs, about 48 seconds of fuzzing in total (each run stopped at its first
-finding): 5 inputs, 4 distinct bugs, all in code the OSS-Fuzz harness doesn't call.
+Five runs, about 45 seconds of fuzzing in total (each run stopped at its first
+finding; runs 4 and 5 took 16 s and 27 s by libFuzzer's final stats, runs 1–3
+under a second each, at most 66k executions): 5 inputs, 4 distinct bugs.
+Three are in code the OSS-Fuzz harness doesn't call. The fourth, the ordinal-day
+`OverflowError`, is in `parse_date`, which it does call; it would show there as a crash.
 
 - 3 already known upstream: `OverflowError` from `parse_duration` (#107),
-  out-of-range UTC offsets accepted (#122), ordinal days not range-checked (#128).
+  out-of-range UTC offsets accepted (#122), ordinal days not range-checked (open PR #128 rejects invalid date components).
 - 1 not reported anywhere I could find: `duration_isoformat` writes years or
   months in scientific notation (`P1E-7Y`, `P1.000…E+28M`), which isodate's own
   parser rejects. Found only because of the round-trip oracle.
