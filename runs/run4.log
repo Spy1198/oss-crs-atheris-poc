@@ -1,0 +1,72 @@
+INFO: Instrumenting isodate
+INFO: Instrumenting isodate.duration
+INFO: Instrumenting datetime
+INFO: Instrumenting decimal
+INFO: Instrumenting numbers
+INFO: Instrumenting isodate.isodates
+INFO: Instrumenting isodate.isoerror
+INFO: Instrumenting isodate.isostrf
+INFO: Instrumenting isodate.isotzinfo
+INFO: Instrumenting isodate.tzinfo
+INFO: Instrumenting isodate.isodatetime
+INFO: Instrumenting isodate.isotime
+INFO: Instrumenting isodate.isoduration
+INFO: Instrumenting isodate.version
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+Dictionary: 20 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1508322165
+INFO:       51 files found in corpus
+INFO:       22 files found in seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 73 min: 1b max: 33b total: 794b rss: 53Mb
+#74	INITED cov: 180 ft: 276 corp: 38/294b exec/s: 0 rss: 53Mb
+#376	REDUCE cov: 180 ft: 276 corp: 38/291b lim: 25 exec/s: 0 rss: 53Mb L: 9/25 MS: 2 ChangeBit-EraseBytes-
+#6007	REDUCE cov: 180 ft: 276 corp: 38/290b lim: 80 exec/s: 0 rss: 53Mb L: 9/25 MS: 1 EraseBytes-
+#20248	REDUCE cov: 180 ft: 276 corp: 38/289b lim: 219 exec/s: 0 rss: 53Mb L: 6/25 MS: 1 EraseBytes-
+#25413	REDUCE cov: 180 ft: 276 corp: 38/286b lim: 269 exec/s: 0 rss: 53Mb L: 7/25 MS: 5 EraseBytes-ChangeASCIIInt-ChangeASCIIInt-ChangeByte-ManualDict- DE: "Y"-
+#30464	NEW    cov: 183 ft: 284 corp: 39/302b lim: 317 exec/s: 0 rss: 53Mb L: 16/25 MS: 1 ManualDict- DE: "-"-
+#38650	REDUCE cov: 183 ft: 284 corp: 39/301b lim: 397 exec/s: 0 rss: 53Mb L: 15/25 MS: 1 EraseBytes-
+#46986	REDUCE cov: 183 ft: 284 corp: 39/299b lim: 477 exec/s: 0 rss: 53Mb L: 23/23 MS: 1 EraseBytes-
+#62553	REDUCE cov: 183 ft: 284 corp: 39/298b lim: 625 exec/s: 0 rss: 53Mb L: 22/22 MS: 2 ShuffleBytes-EraseBytes-
+#80645	REDUCE cov: 183 ft: 284 corp: 39/296b lim: 796 exec/s: 0 rss: 53Mb L: 9/22 MS: 2 ChangeBinInt-EraseBytes-
+#102836	REDUCE cov: 183 ft: 284 corp: 39/294b lim: 1012 exec/s: 0 rss: 53Mb L: 13/22 MS: 1 EraseBytes-
+#117233	REDUCE cov: 183 ft: 284 corp: 39/289b lim: 1150 exec/s: 0 rss: 53Mb L: 8/22 MS: 2 PersAutoDict-EraseBytes- DE: "Y"-
+#124626	REDUCE cov: 183 ft: 284 corp: 39/286b lim: 1220 exec/s: 124626 rss: 53Mb L: 5/22 MS: 2 EraseBytes-EraseBytes-
+#262144	pulse  cov: 183 ft: 284 corp: 39/286b lim: 2578 exec/s: 131072 rss: 53Mb
+#282262	REDUCE cov: 183 ft: 284 corp: 39/285b lim: 2787 exec/s: 141131 rss: 53Mb L: 21/21 MS: 1 EraseBytes-
+#384201	REDUCE cov: 183 ft: 284 corp: 39/283b lim: 3799 exec/s: 128067 rss: 53Mb L: 19/21 MS: 2 CopyPart-EraseBytes-
+#524288	pulse  cov: 183 ft: 284 corp: 39/283b lim: 4096 exec/s: 131072 rss: 53Mb
+#964224	REDUCE cov: 183 ft: 284 corp: 39/282b lim: 4096 exec/s: 137746 rss: 53Mb L: 4/21 MS: 2 ManualDict-EraseBytes- DE: "T"-
+#1048576	pulse  cov: 183 ft: 284 corp: 39/282b lim: 4096 exec/s: 131072 rss: 53Mb
+#1748010	REDUCE cov: 183 ft: 290 corp: 40/323b lim: 4096 exec/s: 124857 rss: 53Mb L: 41/41 MS: 1 InsertRepeatedBytes-
+#1748021	REDUCE cov: 183 ft: 290 corp: 40/318b lim: 4096 exec/s: 124858 rss: 53Mb L: 36/36 MS: 1 EraseBytes-
+#1752017	REDUCE cov: 183 ft: 290 corp: 40/315b lim: 4096 exec/s: 125144 rss: 53Mb L: 33/33 MS: 1 EraseBytes-
+#1760130	REDUCE cov: 183 ft: 290 corp: 40/313b lim: 4096 exec/s: 125723 rss: 53Mb L: 17/33 MS: 3 CrossOver-ChangeBit-EraseBytes-
+#1768371	REDUCE cov: 183 ft: 290 corp: 40/312b lim: 4096 exec/s: 126312 rss: 53Mb L: 16/33 MS: 1 EraseBytes-
+
+ === Uncaught Python exception: ===
+RoundTripMismatch: duration: '-P0.000000009951084489762988942Y' -> isodate.duration.Duration(0, 0, 0, years=0, months=0) -> '-P9.951084489762988942E-9Y', which no longer parses: ISO8601Error: Unable to parse duration string '-P9.951084489762988942E-9Y'
+Traceback (most recent call last):
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 94, in TestOneInput
+    check(kind, parse, fmt, text)
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 78, in check
+    raise RoundTripMismatch(
+RoundTripMismatch: duration: '-P0.000000009951084489762988942Y' -> isodate.duration.Duration(0, 0, 0, years=0, months=0) -> '-P9.951084489762988942E-9Y', which no longer parses: ISO8601Error: Unable to parse duration string '-P9.951084489762988942E-9Y'
+
+==614202== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 2 ChangeASCIIInt-ChangeBinInt-; base unit: 5f3fe3ee71c151d13b558b5597f135c058efb0e3
+0x3,0x2d,0x50,0x30,0x2e,0x30,0x30,0x30,0x30,0x30,0x30,0x30,0x30,0x39,0x39,0x35,0x31,0x30,0x38,0x34,0x34,0x38,0x39,0x37,0x36,0x32,0x39,0x38,0x38,0x39,0x34,0x32,0x59,
+\003-P0.000000009951084489762988942Y
+artifact_prefix='artifacts/'; Test unit written to artifacts/crash-025e14759d13610dd3fb2d1796399ef3635a20b2
+Base64: Ay1QMC4wMDAwMDAwMDk5NTEwODQ0ODk3NjI5ODg5NDJZ
+stat::number_of_executed_units: 1949069
+stat::average_exec_per_sec:     121816
+stat::new_units_added:          20
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              54
+exit=77

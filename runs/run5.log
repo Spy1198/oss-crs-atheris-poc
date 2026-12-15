@@ -1,0 +1,58 @@
+INFO: Instrumenting isodate
+INFO: Instrumenting isodate.duration
+INFO: Instrumenting datetime
+INFO: Instrumenting decimal
+INFO: Instrumenting numbers
+INFO: Instrumenting isodate.isodates
+INFO: Instrumenting isodate.isoerror
+INFO: Instrumenting isodate.isostrf
+INFO: Instrumenting isodate.isotzinfo
+INFO: Instrumenting isodate.tzinfo
+INFO: Instrumenting isodate.isodatetime
+INFO: Instrumenting isodate.isotime
+INFO: Instrumenting isodate.isoduration
+INFO: Instrumenting isodate.version
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+Dictionary: 20 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 469165764
+INFO:       65 files found in corpus
+INFO:       22 files found in seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 87 min: 1b max: 33b total: 994b rss: 53Mb
+#88	INITED cov: 183 ft: 290 corp: 40/312b exec/s: 0 rss: 54Mb
+#31725	REDUCE cov: 183 ft: 290 corp: 40/311b lim: 341 exec/s: 0 rss: 54Mb L: 15/33 MS: 2 ShuffleBytes-EraseBytes-
+#262144	pulse  cov: 183 ft: 290 corp: 40/311b lim: 2633 exec/s: 131072 rss: 54Mb
+#524288	pulse  cov: 183 ft: 290 corp: 40/311b lim: 4096 exec/s: 131072 rss: 54Mb
+#1048576	pulse  cov: 183 ft: 290 corp: 40/311b lim: 4096 exec/s: 131072 rss: 54Mb
+#2097152	pulse  cov: 183 ft: 290 corp: 40/311b lim: 4096 exec/s: 123361 rss: 54Mb
+
+ === Uncaught Python exception: ===
+OverflowError: date value out of range
+Traceback (most recent call last):
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 95, in TestOneInput
+    check(kind, parse, fmt, text)
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 61, in check
+    value = parse(text)
+            ^^^^^^^^^^^
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/.venv/lib/python3.11/site-packages/isodate/isodates.py", line 182, in parse_date
+    return ret + timedelta(days=int(groups["day"]) - 1)
+           ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: date value out of range
+
+==614406== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 3 ChangeASCIIInt-InsertRepeatedBytes-EraseBytes-; base unit: 818ca3fead660df7f9efb1ebc8c26fb039755e3d
+0x0,0x39,0x39,0x39,0x39,0x39,0x33,0x38,
+\0009999938
+artifact_prefix='artifacts/'; Test unit written to artifacts/crash-c0d07063e7210dd6d1cbd94ddc604cb080adb223
+Base64: ADk5OTk5Mzg=
+stat::number_of_executed_units: 3360325
+stat::average_exec_per_sec:     124456
+stat::new_units_added:          1
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              54
+exit=77

@@ -1,0 +1,51 @@
+INFO: Instrumenting isodate
+INFO: Instrumenting isodate.duration
+INFO: Instrumenting datetime
+INFO: Instrumenting decimal
+INFO: Instrumenting numbers
+INFO: Instrumenting isodate.isodates
+INFO: Instrumenting isodate.isoerror
+INFO: Instrumenting isodate.isostrf
+INFO: Instrumenting isodate.isotzinfo
+INFO: Instrumenting isodate.tzinfo
+INFO: Instrumenting isodate.isodatetime
+INFO: Instrumenting isodate.isotime
+INFO: Instrumenting isodate.isoduration
+INFO: Instrumenting isodate.version
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+Dictionary: 20 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1373534280
+INFO:       28 files found in corpus
+INFO:       22 files found in seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 50 min: 1b max: 33b total: 463b rss: 53Mb
+#51	INITED cov: 180 ft: 266 corp: 32/285b exec/s: 0 rss: 53Mb
+#882	REDUCE cov: 180 ft: 266 corp: 32/283b lim: 38 exec/s: 0 rss: 53Mb L: 9/33 MS: 1 EraseBytes-
+
+ === Uncaught Python exception: ===
+ValueError: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24).
+Traceback (most recent call last):
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 80, in TestOneInput
+    check(kind, parse, fmt, text)
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 67, in check
+    if again != value:
+       ^^^^^^^^^^^^^^
+ValueError: offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24).
+
+==611098== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 ManualDict- DE: "-"-; base unit: 0e521e9952dee3edb268ff8940daaf78b75f339e
+0x1,0x31,0x32,0x3a,0x33,0x35,0x2d,0x35,0x38,
+\00112:35-58
+artifact_prefix='artifacts/'; Test unit written to artifacts/crash-4372308743d3df4f3e135991191d533cc6ebd345
+Base64: ATEyOjM1LTU4
+stat::number_of_executed_units: 948
+stat::average_exec_per_sec:     0
+stat::new_units_added:          1
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              54
+exit=77

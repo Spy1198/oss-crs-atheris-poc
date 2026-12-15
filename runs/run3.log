@@ -1,0 +1,78 @@
+INFO: Instrumenting isodate
+INFO: Instrumenting isodate.duration
+INFO: Instrumenting datetime
+INFO: Instrumenting decimal
+INFO: Instrumenting numbers
+INFO: Instrumenting isodate.isodates
+INFO: Instrumenting isodate.isoerror
+INFO: Instrumenting isodate.isostrf
+INFO: Instrumenting isodate.isotzinfo
+INFO: Instrumenting isodate.tzinfo
+INFO: Instrumenting isodate.isodatetime
+INFO: Instrumenting isodate.isotime
+INFO: Instrumenting isodate.isoduration
+INFO: Instrumenting isodate.version
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+Dictionary: 20 entries
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2645983916
+INFO:       29 files found in corpus
+INFO:       22 files found in seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 51 min: 1b max: 33b total: 472b rss: 53Mb
+#52	INITED cov: 180 ft: 268 corp: 32/283b exec/s: 0 rss: 53Mb
+#2213	REDUCE cov: 180 ft: 268 corp: 32/282b lim: 53 exec/s: 0 rss: 53Mb L: 19/33 MS: 1 EraseBytes-
+#3914	NEW    cov: 180 ft: 270 corp: 33/316b lim: 68 exec/s: 0 rss: 53Mb L: 34/34 MS: 1 InsertRepeatedBytes-
+#4361	REDUCE cov: 180 ft: 270 corp: 33/308b lim: 68 exec/s: 0 rss: 53Mb L: 26/33 MS: 2 ChangeASCIIInt-EraseBytes-
+#5538	REDUCE cov: 180 ft: 270 corp: 33/307b lim: 74 exec/s: 0 rss: 53Mb L: 32/32 MS: 2 ShuffleBytes-EraseBytes-
+#6755	REDUCE cov: 180 ft: 270 corp: 33/301b lim: 86 exec/s: 0 rss: 53Mb L: 20/32 MS: 2 InsertByte-EraseBytes-
+#7111	REDUCE cov: 180 ft: 270 corp: 33/295b lim: 86 exec/s: 0 rss: 53Mb L: 14/32 MS: 1 EraseBytes-
+#8117	REDUCE cov: 180 ft: 270 corp: 33/292b lim: 92 exec/s: 0 rss: 53Mb L: 6/32 MS: 1 EraseBytes-
+#8639	REDUCE cov: 180 ft: 270 corp: 33/290b lim: 92 exec/s: 0 rss: 53Mb L: 12/32 MS: 2 EraseBytes-CrossOver-
+#8845	NEW    cov: 180 ft: 271 corp: 34/296b lim: 92 exec/s: 0 rss: 53Mb L: 6/32 MS: 1 ChangeBit-
+#10198	NEW    cov: 180 ft: 272 corp: 35/302b lim: 104 exec/s: 0 rss: 53Mb L: 6/32 MS: 3 ChangeByte-CopyPart-CopyPart-
+#11639	REDUCE cov: 180 ft: 272 corp: 35/300b lim: 116 exec/s: 0 rss: 53Mb L: 30/30 MS: 1 EraseBytes-
+#15250	REDUCE cov: 180 ft: 272 corp: 35/299b lim: 149 exec/s: 0 rss: 53Mb L: 29/29 MS: 1 EraseBytes-
+#18801	REDUCE cov: 180 ft: 272 corp: 35/297b lim: 184 exec/s: 0 rss: 53Mb L: 17/29 MS: 1 EraseBytes-
+#21973	REDUCE cov: 180 ft: 272 corp: 35/296b lim: 212 exec/s: 0 rss: 53Mb L: 12/29 MS: 2 ChangeASCIIInt-EraseBytes-
+#28409	REDUCE cov: 180 ft: 272 corp: 35/295b lim: 269 exec/s: 0 rss: 53Mb L: 10/29 MS: 1 EraseBytes-
+#28730	REDUCE cov: 180 ft: 272 corp: 35/286b lim: 269 exec/s: 0 rss: 53Mb L: 20/21 MS: 1 EraseBytes-
+#31371	REDUCE cov: 180 ft: 272 corp: 35/282b lim: 293 exec/s: 0 rss: 53Mb L: 13/21 MS: 1 EraseBytes-
+#32518	REDUCE cov: 180 ft: 272 corp: 35/280b lim: 301 exec/s: 0 rss: 53Mb L: 10/21 MS: 2 ChangeASCIIInt-EraseBytes-
+#36600	REDUCE cov: 180 ft: 272 corp: 35/276b lim: 341 exec/s: 0 rss: 53Mb L: 9/21 MS: 2 ChangeASCIIInt-EraseBytes-
+#37306	REDUCE cov: 180 ft: 272 corp: 35/272b lim: 341 exec/s: 0 rss: 53Mb L: 16/21 MS: 1 EraseBytes-
+#37842	NEW    cov: 180 ft: 273 corp: 36/281b lim: 341 exec/s: 0 rss: 53Mb L: 9/21 MS: 1 ManualDict- DE: "W"-
+#38758	REDUCE cov: 180 ft: 273 corp: 36/278b lim: 349 exec/s: 0 rss: 53Mb L: 13/21 MS: 1 EraseBytes-
+#43814	REDUCE cov: 180 ft: 273 corp: 36/274b lim: 397 exec/s: 0 rss: 53Mb L: 9/21 MS: 1 EraseBytes-
+#47435	REDUCE cov: 180 ft: 273 corp: 36/272b lim: 429 exec/s: 0 rss: 53Mb L: 7/21 MS: 1 EraseBytes-
+#50116	NEW    cov: 180 ft: 276 corp: 37/301b lim: 453 exec/s: 0 rss: 53Mb L: 29/29 MS: 1 InsertRepeatedBytes-
+#57142	REDUCE cov: 180 ft: 276 corp: 37/299b lim: 517 exec/s: 0 rss: 53Mb L: 27/27 MS: 1 EraseBytes-
+#62238	REDUCE cov: 180 ft: 276 corp: 37/298b lim: 562 exec/s: 0 rss: 53Mb L: 26/26 MS: 1 EraseBytes-
+#63544	REDUCE cov: 180 ft: 276 corp: 37/297b lim: 571 exec/s: 0 rss: 53Mb L: 25/25 MS: 1 EraseBytes-
+#65810	REDUCE cov: 180 ft: 276 corp: 37/289b lim: 589 exec/s: 0 rss: 53Mb L: 12/25 MS: 1 EraseBytes-
+
+ === Uncaught Python exception: ===
+RoundTripMismatch: duration: 'P4444444444444444444444444444444444444444444444444444441M3DT86S' -> isodate.duration.Duration(3, 86, 0, years=0, months=4444444444444444444444444444444444444444444444444444441) -> 'P4.444444444444444444444444444E+54M3DT1M26S', which no longer parses: ISO8601Error: Unrecognised ISO 8601 date format: '4.444444444444444444444444444E+54M3D'
+Traceback (most recent call last):
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 89, in TestOneInput
+    check(kind, parse, fmt, text)
+  File "/home/spyop/Desktop/oss-crs-atheris-poc/fuzz_isodate_roundtrip.py", line 73, in check
+    raise RoundTripMismatch(
+RoundTripMismatch: duration: 'P4444444444444444444444444444444444444444444444444444441M3DT86S' -> isodate.duration.Duration(3, 86, 0, years=0, months=4444444444444444444444444444444444444444444444444444441) -> 'P4.444444444444444444444444444E+54M3DT1M26S', which no longer parses: ISO8601Error: Unrecognised ISO 8601 date format: '4.444444444444444444444444444E+54M3D'
+
+==611375== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 InsertRepeatedBytes-; base unit: 854fc2f0cd02f5b5f211fe47ee2e5d2b8e69c14c
+0x3,0x50,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x34,0x31,0x4d,0x33,0x44,0x54,0x38,0x36,0x53,
+\003P4444444444444444444444444444444444444444444444444444441M3DT86S
+artifact_prefix='artifacts/'; Test unit written to artifacts/crash-78579fa0b315920b43a99f47a74e3581743a9849
+Base64: A1A0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQxTTNEVDg2Uw==
+stat::number_of_executed_units: 68061
+stat::average_exec_per_sec:     0
+stat::new_units_added:          29
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              54
+exit=77
