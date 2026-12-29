@@ -17,6 +17,7 @@ would have to get right.
 | `tests/test_harness.py` | Replays seeds and findings (28 tests) |
 | `runs/` | libFuzzer logs of the five runs |
 | `DESIGN.md` | One-page design note for a harness-generating CRS |
+| `survey/` | The same idea on 17 more projects: what result checks find, and how often they are wrong |
 
 ## The harness, compared with OSS-Fuzz's
 
@@ -48,6 +49,14 @@ Three are in code the OSS-Fuzz harness doesn't call. The fourth, the ordinal-day
 
 Known bugs are skipped by default so a run can look for new ones;
 `ISODATE_FUZZ_STRICT=1` reports them again.
+
+## Does this work on other projects?
+
+I tried one result check each on 17 more Python projects in OSS-Fuzz. Five of them hit
+a real bug that the project already knows about, and four of those five are wrong
+results that a crash-only harness can't see. Six gave nothing but false alarms.
+Feeding each check the strings from the project's own tests caught four of those six
+in seconds, without any fuzzing. Details in [`survey/`](survey/README.md).
 
 ## Run it
 

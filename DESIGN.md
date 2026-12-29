@@ -54,8 +54,10 @@ file's `llm_budget` (forwarded to LiteLLM as `max_budget`).
    - G1 build: `libCRS build-project --fuzz-proj-dir ... --response-dir ...`; read `retcode`.
    - G2 seeds don't fail: replay the seed corpus through the new harness
      (`libCRS run-pov <seed> ... --rebuild-id N` per seed). A seed that "crashes"
-     means the oracle or the exception list is wrong, not the target. This is
-     the gate that would have caught my microseconds mistake.
+     usually means the oracle or the exception list is wrong, not the target. This is
+     the gate that would have caught my microseconds mistake. I have since measured
+     a version of it on 17 projects, with the strings from each project's own tests as
+     seeds: it caught 4 of the 6 checks that gave only false alarms ([survey](survey/README.md)).
    - G3 short fuzz smoke: N seconds; classify each crash as harness bug, known
      target bug (read-only search of the upstream tracker plus a local known list),
      or candidate. Known ones go into the harness's skip list so fuzzing continues.
