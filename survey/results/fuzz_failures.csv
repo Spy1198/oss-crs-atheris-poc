@@ -1,0 +1,227 @@
+run,project,kind,shortest_input,detail
+1,arrow,differs-from-stdlib,"""2013-12-31T23:59:59.9999999""","('2014-01-01T00:00:00+00:00', '2013-12-31T23:59:59.999999+00:00')"
+1,babel,number-changes,"""12345100123451000677.100123482""","('en_US', False, '12,345,100,123,451,000,677.10012348', Decimal('12345100123451000677.10012348'))"
+1,croniter,next-does-not-match,"""r  0 * 1 1""",2027-01-04 00:08:00
+1,croniter,skipped-a-time,"""r 0 * 1 1""","(datetime.datetime(2026, 2, 27, 23, 59, 30), datetime.datetime(2027, 1, 4, 0, 29), datetime.datetime(2027, 1, 4, 0, 39))"
+1,croniter,prev-then-next-differs,"""r  0 * 1 1""","(datetime.datetime(2027, 1, 4, 0, 0), datetime.datetime(2027, 1, 4, 0, 50), datetime.datetime(2027, 1, 4, 0, 8))"
+1,croniter,second-call:CroniterBadDateError,"""6 \u000b0 31 r * 1""",failed to find next date
+1,cssselect,canonical-not-stable,"""X2+#cXa-+b + c ~ *|aa""","('X2 + #cXa- + b + c ~ |aa', ['X2 + #cXa- + b + c ~ aa'])"
+1,cssselect,exception:TypeError:parser.py:_serialize_ident,"""[*|=\""b\""]""","TypeError(""'NoneType' object is not iterable"")"
+1,dnspython,exception:NeedAbsoluteNameOrOrigin:name.py:to_wire,"""NSEC a.\u0000\u0000\u0000!!""",NeedAbsoluteNameOrOrigin('An attempt was made to convert a non-absolute name to\n    wire when there was also a non-absolute (or missing) origin.')
+1,httpx,url-changes,""":Abb:A""","('Abb:A', 'abb:A')"
+1,httpx,url-not-readable,""":Ahttp://a@bb:A""","('Ahttp://a@bb:A', InvalidURL(""Invalid port: 'A'""))"
+1,hyperlink,url-changes,"""\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000""","(URL.from_text('%00%00%00%00%00%00%00%00'), URL.from_text('%00%00%00%00%00%00%00%00'))"
+1,hyperlink,text-not-readable,"""////\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000""","('//\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00', ValueError('embedded null character'))"
+1,hyperlink,normalize-not-stable,"""%2e/m//../1ue/../..%e/mb""","(URL.from_text('./m/..%25e/mb'), URL.from_text('m/..%25e/mb'))"
+1,idna,name-changes,"""cM.ol""","(b'cM.ol', 'cm.ol', b'cm.ol')"
+1,mdurl,format-not-stable,"""http://[\u000b:1""","('http://:1[\x0b', 'http://:1[')"
+1,parse,does-not-match-own-format:,"""""","('<{:}>', 0, '<0>')"
+1,parse,does-not-match-own-format:s,"""s""","('<{:s}>', 'ab', '<ab>')"
+1,parse,does-not-match-own-format:n,"""n""","('<{:n}>', 1234567, '<1234567>')"
+1,parse,does-not-match-own-format:3,""".3""","('<{:.3}>', -0.25, '<-0.25>')"
+1,parse,does-not-match-own-format:d,"""05d""","('<{:05d}>', 1234567, '<1234567>')"
+1,parse,text-value-changes,""".<6""","('<{:.<6}>', 'ab', '<ab....>', 'ab....')"
+1,parse,does-not-match-own-format:0,"""0""","('<{:0}>', '', '<>')"
+1,parse,does-not-match-own-format:^,"""^""","('<{:^}>', '', '<>')"
+1,parse,does-not-match-own-format:<,"""<""","('<{:<}>', '', '<>')"
+1,parse,does-not-match-own-format:1,"""-.1""","('<{:-.1}>', 0.5, '<0.5>')"
+1,parse,does-not-match-own-format:2,""".612""","('<{:.612}>', '', '<>')"
+1,parse,does-not-match-own-format:>,"""1>""","('<{:1>}>', '', '<>')"
+1,parse,does-not-match-own-format:4,""".4""","('<{:.4}>', -0.25, '<-0.25>')"
+1,parse,does-not-match-own-format:6,""".6""","('<{:.6}>', 1.5e-07, '<1.5e-07>')"
+1,parse,does-not-match-own-format:f,"""074,f""","('<{:074,f}>', 0, '<000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000.000000>')"
+1,parse,does-not-match-own-format:7,""".7""","('<{:.7}>', '', '<>')"
+1,parse,does-not-match-own-format:8,"""0.8""","('<{:0.8}>', '', '<>')"
+1,parse,number-value-changes,"""1^f""","('<{:1^f}>', 1234567, '<1234567.000000>', 234567.0)"
+1,parse,does-not-match-own-format:5,""".5""","('<{:.5}>', 1.5e-07, '<1.5e-07>')"
+1,parse,does-not-match-own-format:g,"""=8g""","('<{:=8g}>', 0, '<       0>')"
+1,parse,does-not-match-own-format:b,"""_b""","('<{:_b}>', 1234567, '<1_0010_1101_0110_1000_0111>')"
+1,parse,does-not-match-own-format:9,"""<5.059""","('<{:<5.059}>', 1.5e-07, '<1.4999999999999999321221677388293880284209080855362117290497e-07>')"
+1,parse,does-not-match-own-format:F,"""_F""","('<{:_F}>', 1234567, '<1_234_567.000000>')"
+1,parse,does-not-match-own-format:G,"""=8G""","('<{:=8G}>', 0, '<       0>')"
+1,parse,does-not-match-own-format:},"""}}""","('<{:}}}>', 0, '<0}>')"
+1,parse,does-not-match-own-format:e,""".0e""","('<{:.0e}>', 0, '<0e+00>')"
+1,parse,does-not-match-own-format:o,"""=9o""","('<{:=9o}>', 0, '<        0>')"
+1,parse,does-not-match-own-format:%,""",%""","('<{:,%}>', 1234567, '<123,456,700.000000%>')"
+1,parse,exception:InvalidOperation:__init__.py:__call__,""".=10F""",InvalidOperation([<class 'decimal.ConversionSyntax'>])
+1,parse,does-not-match-own-format:x,"""=8x""","('<{:=8x}>', 0, '<       0>')"
+1,parse,does-not-match-own-format:E,""".0E""","('<{:.0E}>', 0, '<0E+00>')"
+1,parse,does-not-match-own-format:۹,""" =10\u06f9""","('<{: =10۹}>', 0, '<                                                                                                            0>')"
+1,parse,does-not-match-own-format:١,"""\u0661""","('<{:١}>', 0, '<0>')"
+1,parse,does-not-match-own-format:۴,""".=\u06f4""","('<{:.=۴}>', 0, '<...0>')"
+1,parse,does-not-match-own-format:߂,"""\u07c2""","('<{:߂}>', 0, '< 0>')"
+1,parse,does-not-match-own-format:߃,"""\u07c3""","('<{:߃}>', 0, '<  0>')"
+1,parse,does-not-match-own-format:߇,"""\u000e=04\u07c7""","('<{:\x0e=04߇}>', 0, '<\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e\x0e0>')"
+1,parse,does-not-match-own-format:٥,"""^\u0665""","('<{:^٥}>', 0, '<  0  >')"
+1,parse,does-not-match-own-format:٠,"""\u0660""","('<{:٠}>', 0, '<0>')"
+1,parse,does-not-match-own-format:۸,"""\u06f8""","('<{:۸}>', 0, '<       0>')"
+1,pendulum,exception:TypeError:__init__.py:_parse_common,"""2:""","TypeError(""int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"")"
+1,pendulum,exception:ValueError:checks.py:check_pendulum,"""2011-05T15-33""",ValueError('offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24).')
+1,pendulum,exception:TypeError:interval.py:__new__,"""2013050/T123045Z""","TypeError(""unsupported operand type(s) for -: 'Time' and 'datetime.date'"")"
+1,pendulum,exception:TypeError:parser.py:_parse,"""1201350/PT""","TypeError(""Date.add() got an unexpected keyword argument 'hours'"")"
+1,pendulum,exception:TypeError:time.py:__sub__,"""T201350/T20""",TypeError('Cannot subtract aware times to or from Time.')
+1,pendulum,exception:AttributeError:datetime.py:instance,"""P1M/P1M""","AttributeError(""'_pendulum.Duration' object has no attribute 'tzinfo'"")"
+1,sqlparse,text-changes,""" """,
+1,tinycss2,tokens-change,"""--au+0-7f""","(['IdentToken', 'NumberToken', 'DimensionToken'], ['IdentToken', 'Comment', 'NumberToken', 'Comment', 'DimensionToken'], '--au/**/+0/**/-7f')"
+1,tinycss2,text-not-stable,"""\""\n\\e)(""","('""[bad string]\n\n\\\x0e)()', '""[bad string]\n\n\n\\\x0e)()')"
+1,tomlkit,value-differs-from-tomllib,"""[[x]]\ny = 1979-05-27T07:32:00Z\n""","({'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone(datetime.timedelta(0), 'UTC'))}]}, {'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone.utc)}]})"
+1,tomlkit,accepts-invalid,"""t = 07:32\n""","{'t': datetime.time(7, 32)}"
+1,tomlkit,text-changes,"""\n#]\n#\n\n#  \r\n[[x]]\n#]]\n#\n\n  \r\n[[1x]]\n##  \r\n[[x]]\n#]\n#\n#\n\n#""","
+#]
+#
+
+#  
+[[x]]
+#]]
+#
+
+  
+[[x]]
+#]
+#
+#
+
+#
+[[1x]]
+##  
+"
+1,urllib3,url-changes,"""////""","(Url(scheme=None, auth=None, host=None, port=None, path='//', query=None, fragment=None), Url(scheme=None, auth=None, host=None, port=None, path=None, query=None, fragment=None))"
+1,urllib3,url-not-readable,"""////\u0000\u0000\u0000\u0000\u0000\u0000a]\u0000\u0000\u0000\u0000\u0000\u0000a]""","('//%00%00%00%00%00%00a%5D%00%00%00%00%00%00a%5D', LocationParseError(""Failed to parse: Host '%00%00%00%00%00%00a%5D%00%00%00%00%00%00a%5D' contains invalid percent-encoded control character '%00'""))"
+2,arrow,differs-from-stdlib,"""2013-12-31T23:59:59.9999999""","('2014-01-01T00:00:00+00:00', '2013-12-31T23:59:59.999999+00:00')"
+2,babel,number-changes,"""17522438000000000000.009357848""","('en_US', False, '17,522,438,000,000,000,000.00935785', Decimal('17522438000000000000.00935785'))"
+2,croniter,next-does-not-match,"""0 r 2 * *""",2026-03-02 20:00:00
+2,croniter,prev-then-next-differs,"""0 r 2 * *""","(datetime.datetime(2026, 2, 2, 23, 0), datetime.datetime(2026, 3, 2, 16, 0), datetime.datetime(2026, 3, 2, 20, 0))"
+2,croniter,skipped-a-time,"""0 r 2 * *""","(datetime.datetime(2026, 2, 27, 23, 59, 30), datetime.datetime(2026, 3, 2, 17, 0), datetime.datetime(2026, 3, 2, 19, 0))"
+2,croniter,second-call:CroniterBadDateError,""" 0 0 r 2 * r """,failed to find next date
+2,cssselect,canonical-not-stable,""":is(a,*|b) A:waherre""","(':is(a, |b) A:waherre', [':is(a, b) A:waherre'])"
+2,dnspython,exception:NeedAbsoluteNameOrOrigin:name.py:to_wire,"""NSEC a.0A A""",NeedAbsoluteNameOrOrigin('An attempt was made to convert a non-absolute name to\n    wire when there was also a non-absolute (or missing) origin.')
+2,dnspython,exception:error:LOC.py:_to_wire,"""LOC 1 2 3.0 N 4 5 6.0 E 7999999999999999999999999999999999999999999m""","error(""'I' format requires 0 <= number <= 4294967295"")"
+2,dnspython,exception:OverflowError:LOC.py:_to_wire,"""LOC 1 2 3.0 N 4 5 6.0 E 796839E4044m""",OverflowError('cannot convert float infinity to integer')
+2,httpx,url-changes,"""http://1]/""","('http://1%5D/', 'http://1%5d/')"
+2,httpx,url-not-readable,""":X://h:X://ht""","('X://h:X://ht', InvalidURL(""Invalid port: 'X:'""))"
+2,hyperlink,url-changes,""":/""","(URL.from_text('%3A/'), URL.from_text('%3A/'))"
+2,hyperlink,text-not-readable,"""////yx:z""","('//yx:z', URLParseError(""expected integer for port, not 'z'""))"
+2,idna,name-changes,"""a.SSSSSSSSSSb.""","(b'a.SSSSSSSSSSb.', 'a.ssssssssssb.', b'a.ssssssssssb.')"
+2,mdurl,format-not-stable,"""tvp://:::/""","('tvp://::/', 'tvp://:/')"
+2,parse,does-not-match-own-format:,"""""","('<{:}>', 0, '<0>')"
+2,parse,does-not-match-own-format:n,"""n""","('<{:n}>', 1234567, '<1234567>')"
+2,parse,does-not-match-own-format:s,"""s""","('<{:s}>', 'ab', '<ab>')"
+2,parse,does-not-match-own-format:3,""".3""","('<{:.3}>', -0.25, '<-0.25>')"
+2,parse,does-not-match-own-format:d,"""05d""","('<{:05d}>', 1234567, '<1234567>')"
+2,parse,does-not-match-own-format:2,""".2""","('<{:.2}>', 0.5, '<0.5>')"
+2,parse,text-value-changes,""".2""","('<{:.2}>', 'a b', '<a >', 'a ')"
+2,parse,number-value-changes,"""8=8d""","('<{:8=8d}>', 0, '<88888880>', 88888880)"
+2,parse,does-not-match-own-format:7,""".7""","('<{:.7}>', '', '<>')"
+2,parse,does-not-match-own-format:>,""">""","('<{:>}>', '', '<>')"
+2,parse,does-not-match-own-format:1,""".1""","('<{:.1}>', 0.5, '<0.5>')"
+2,parse,does-not-match-own-format:^,"""^""","('<{:^}>', '', '<>')"
+2,parse,does-not-match-own-format:0,"""t^0""","('<{:t^0}>', '', '<>')"
+2,parse,does-not-match-own-format:8,""".8""","('<{:.8}>', '', '<>')"
+2,parse,does-not-match-own-format:<,"""<""","('<{:<}>', '', '<>')"
+2,parse,does-not-match-own-format:f,""",f""","('<{:,f}>', 1234567, '<1,234,567.000000>')"
+2,parse,does-not-match-own-format:%,"""_%""","('<{:_%}>', 1234567, '<123_456_700.000000%>')"
+2,parse,does-not-match-own-format:4,""".4""","('<{:.4}>', -0.25, '<-0.25>')"
+2,parse,does-not-match-own-format:b,"""_b""","('<{:_b}>', 1234567, '<1_0010_1101_0110_1000_0111>')"
+2,parse,does-not-match-own-format:5,"""+.5""","('<{:+.5}>', 10000000000.0, '<+1e+10>')"
+2,parse,does-not-match-own-format:6,"""+.6""","('<{:+.6}>', 1.5e-07, '<+1.5e-07>')"
+2,parse,does-not-match-own-format:g,"""=9g""","('<{:=9g}>', 0, '<        0>')"
+2,parse,does-not-match-own-format:9,""".9""","('<{:.9}>', '', '<>')"
+2,parse,does-not-match-own-format:o,"""=9o""","('<{:=9o}>', 0, '<        0>')"
+2,parse,does-not-match-own-format:G,"""=9G""","('<{:=9G}>', 0, '<        0>')"
+2,parse,does-not-match-own-format:x,"""_x""","('<{:_x}>', 1234567, '<12_d687>')"
+2,parse,does-not-match-own-format:},"""}d,,\b}""","('<{:}d,,\x08}}>', 0, '<0d,,\x08}>')"
+2,parse,does-not-match-own-format:F,""",F""","('<{:,F}>', 1234567, '<1,234,567.000000>')"
+2,parse,does-not-match-own-format:١,"""\u0661""","('<{:١}>', 0, '<0>')"
+2,parse,exception:InvalidOperation:__init__.py:__call__,"""\u068e=9F""",InvalidOperation([<class 'decimal.ConversionSyntax'>])
+2,parse,does-not-match-own-format:E,"""\u001e=9.0E""","('<{:\x1e=9.0E}>', 0, '<\x1e\x1e\x1e\x1e0E+00>')"
+2,parse,does-not-match-own-format:X,"""_X""","('<{:_X}>', 1234567, '<12_D687>')"
+2,parse,does-not-match-own-format:۹,"""\u001e=\u06f9""","('<{:\x1e=۹}>', 0, '<\x1e\x1e\x1e\x1e\x1e\x1e\x1e\x1e0>')"
+2,parse,does-not-match-own-format:٦,"""\u0666""","('<{:٦}>', 0, '<     0>')"
+2,parse,does-not-match-own-format:e,"""=90e""","('<{:=90e}>', 0, '<                                                                              0.000000e+00>')"
+2,parse,does-not-match-own-format:٢,"""=\u0662""","('<{:=٢}>', 0, '< 0>')"
+2,parse,does-not-match-own-format:۶,"""\u06f6""","('<{:۶}>', 0, '<     0>')"
+2,parse,does-not-match-own-format:߈,"""\u07c8""","('<{:߈}>', 0, '<       0>')"
+2,pendulum,exception:TypeError:__init__.py:_parse_common,"""2:""","TypeError(""int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"")"
+2,pendulum,exception:ValueError:checks.py:check_pendulum,"""2013-05-05T12:30:45,5-33""",ValueError('offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24).')
+2,pendulum,exception:TypeError:interval.py:__new__,"""2013-05-05/12:30:45,4-03""","TypeError(""unsupported operand type(s) for -: 'Time' and 'datetime.date'"")"
+2,pendulum,exception:TypeError:time.py:__sub__,"""20:13-05/12:33""",TypeError('Cannot subtract aware times to or from Time.')
+2,pendulum,exception:TypeError:parser.py:_parse,"""PT/01:30""","TypeError(""Time.subtract() got an unexpected keyword argument 'years'"")"
+2,pendulum,exception:AttributeError:datetime.py:instance,"""PT/PT""","AttributeError(""'_pendulum.Duration' object has no attribute 'tzinfo'"")"
+2,sqlparse,text-changes,"""\u001f""",
+2,tinycss2,tokens-change,"""u+*0-7f""","(['IdentToken', 'LiteralToken', 'LiteralToken', 'NumberToken', 'DimensionToken'], ['IdentToken', 'LiteralToken', 'LiteralToken', 'NumberToken', 'Comment', 'DimensionToken'], 'u+*0/**/-7f')"
+2,tinycss2,text-not-stable,"""\""ao\nb\""""","('""[bad string]\n\nb""', '""[bad string]\n\n\nb""')"
+2,tomlkit,value-differs-from-tomllib,"""[[x]]\ny = 1979-05-27T07:32:00Z\n""","({'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone(datetime.timedelta(0), 'UTC'))}]}, {'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone.utc)}]})"
+2,tomlkit,accepts-invalid,"""a = {b = 1, }\n""",{'a': {'b': 1}}
+2,tomlkit,text-changes,"""[[x]]\n[[8]]\n[[x]]\n[[8]]\n""","[[x]]
+[[x]]
+[[8]]
+[[8]]
+"
+2,urllib3,url-changes,""":/\u0001\u0000:/\u0001\u0000/.""","(Url(scheme=None, auth=None, host='', port=None, path='/%01%00:/%01%00/', query=None, fragment=None), Url(scheme=None, auth=None, host=None, port=None, path='/%01%00:/%01%00/', query=None, fragment=None))"
+2,urllib3,url-not-readable,"""://:://:""","('//:://:', LocationParseError(""Failed to parse: '::' is not a valid host or port""))"
+3,arrow,differs-from-stdlib,"""2013-12-31T23:59:59.9999999""","('2014-01-01T00:00:00+00:00', '2013-12-31T23:59:59.999999+00:00')"
+3,babel,number-changes,"""-65789515456578951550.123456574""","('de_DE', False, '-65.789.515.456.578.951.550,12345657', Decimal('-65789515456578951550.12345657'))"
+3,croniter,prev-then-next-differs,"""0 5 R  6 5 0""","(datetime.datetime(2025, 6, 27, 5, 0), datetime.datetime(2026, 6, 3, 5, 0), datetime.datetime(2026, 6, 5, 5, 0))"
+3,croniter,next-does-not-match,"""0 5 R 5  *""",2026-05-02 05:00:00
+3,croniter,skipped-a-time,"""0 5 R  5 5 R ""","(datetime.datetime(2026, 2, 27, 23, 59, 30), datetime.datetime(2026, 5, 1, 5, 0, 6), datetime.datetime(2026, 5, 1, 5, 0, 16))"
+3,croniter,second-call:CroniterBadDateError,"""0 5 R  5 5 5 R """,failed to find prev date
+3,cssselect,canonical-not-stable,"""|\\*""","('\\*', ['*'])"
+3,dnspython,exception:NeedAbsoluteNameOrOrigin:name.py:to_wire,"""SRV 1 2 3 tR""",NeedAbsoluteNameOrOrigin('An attempt was made to convert a non-absolute name to\n    wire when there was also a non-absolute (or missing) origin.')
+3,httpx,url-not-readable,"""h4tp:////[]a.b.a%2Fb""","('h4tp://[]a.b.a%2Fb', InvalidURL(""Invalid IPv6 address: '[]'""))"
+3,httpx,url-changes,"""tp://[:""","('tp://%5B', 'tp://%5b')"
+3,hyperlink,url-changes,"""maihT\""""","(URL.from_text('maihT%22'), URL.from_text('maihT%22'))"
+3,hyperlink,text-not-readable,"""////qc\u0000\u000b""","('//qc\x00\x0b', ValueError('embedded null character'))"
+3,idna,name-changes,"""Jm""","(b'Jm', 'jm', b'jm')"
+3,mdurl,format-not-stable,"""ltotp::::/""","('ltotp:::/', 'ltotp::/')"
+3,parse,does-not-match-own-format:,"""""","('<{:}>', 0, '<0>')"
+3,parse,does-not-match-own-format:n,"""n""","('<{:n}>', 1234567, '<1234567>')"
+3,parse,does-not-match-own-format:s,"""s""","('<{:s}>', 'ab', '<ab>')"
+3,parse,does-not-match-own-format:3,""".3""","('<{:.3}>', -0.25, '<-0.25>')"
+3,parse,does-not-match-own-format:d,"""05d""","('<{:05d}>', 1234567, '<1234567>')"
+3,parse,does-not-match-own-format:2,""".2""","('<{:.2}>', 0.5, '<0.5>')"
+3,parse,does-not-match-own-format:>,""">""","('<{:>}>', '', '<>')"
+3,parse,text-value-changes,"""05""","('<{:05}>', 'ab', '<ab000>', 'ab000')"
+3,parse,does-not-match-own-format:1,""".1""","('<{:.1}>', 0.5, '<0.5>')"
+3,parse,does-not-match-own-format:0,"""0""","('<{:0}>', '', '<>')"
+3,parse,does-not-match-own-format:4,""".44""","('<{:.44}>', 1.5e-07, '<1.4999999999999999321221677388293880284209081e-07>')"
+3,parse,does-not-match-own-format:<,"""<""","('<{:<}>', '', '<>')"
+3,parse,does-not-match-own-format:5,""".5""","('<{:.5}>', 1.5e-07, '<1.5e-07>')"
+3,parse,does-not-match-own-format:8,""".8""","('<{:.8}>', '', '<>')"
+3,parse,does-not-match-own-format:^,""",^""","('<{:,^}>', '', '<>')"
+3,parse,does-not-match-own-format:f,""",f""","('<{:,f}>', 1234567, '<1,234,567.000000>')"
+3,parse,number-value-changes,"""2=82f""","('<{:2=82f}>', 0, '<222222222222222222222222222222222222222222222222222222222222222222222222220.000000>', 2.2222222222222223e+74)"
+3,parse,does-not-match-own-format:6,""".6""","('<{:.6}>', 1.5e-07, '<1.5e-07>')"
+3,parse,does-not-match-own-format:b,"""_b""","('<{:_b}>', 1234567, '<1_0010_1101_0110_1000_0111>')"
+3,parse,does-not-match-own-format:},"""}}}}}}}}}}}}}}}}""","('<{:}}}}}}}}}}}}}}}}}>', 0, '<0}}}}}}}}>')"
+3,parse,does-not-match-own-format:7,""".7""","('<{:.7}>', '', '<>')"
+3,parse,does-not-match-own-format:9,""".9""","('<{:.9}>', '', '<>')"
+3,parse,does-not-match-own-format:F,""",F""","('<{:,F}>', 1234567, '<1,234,567.000000>')"
+3,parse,does-not-match-own-format:%,""",%""","('<{:,%}>', 1234567, '<123,456,700.000000%>')"
+3,parse,does-not-match-own-format:e,""".0e""","('<{:.0e}>', 0, '<0e+00>')"
+3,parse,does-not-match-own-format:୭,"""\u0b6d""","('<{:୭}>', 0, '<      0>')"
+3,parse,does-not-match-own-format:g,"""=8g""","('<{:=8g}>', 0, '<       0>')"
+3,parse,does-not-match-own-format:o,"""_o""","('<{:_o}>', 1234567, '<455_3207>')"
+3,parse,does-not-match-own-format:x,"""=222x""","('<{:=222x}>', 0, '<                                                                                                                                                                                                                             0>')"
+3,parse,does-not-match-own-format:G,"""=8G""","('<{:=8G}>', 0, '<       0>')"
+3,parse,does-not-match-own-format:߃,"""\u07c3""","('<{:߃}>', 0, '<  0>')"
+3,parse,does-not-match-own-format:߅,"""\u07c5""","('<{:߅}>', 0, '<    0>')"
+3,parse,does-not-match-own-format:߁,"""\u07c1""","('<{:߁}>', 0, '<0>')"
+3,parse,does-not-match-own-format:߈,"""\u07c8""","('<{:߈}>', 0, '<       0>')"
+3,parse,does-not-match-own-format:߄,"""\u07c4""","('<{:߄}>', 0, '<   0>')"
+3,parse,does-not-match-own-format:߇,"""\u07c7""","('<{:߇}>', 0, '<      0>')"
+3,parse,does-not-match-own-format:X,"""> 019X""","('<{:> 019X}>', 0, '<00000000000000000 0>')"
+3,parse,does-not-match-own-format:߂,"""=\u07c2""","('<{:=߂}>', 0, '< 0>')"
+3,parse,does-not-match-own-format:۰,"""\u06f0""","('<{:۰}>', 0, '<0>')"
+3,pendulum,exception:TypeError:__init__.py:_parse_common,"""12:""","TypeError(""int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"")"
+3,pendulum,exception:TypeError:time.py:__sub__,"""T13/22:15-03""",TypeError('Cannot subtract aware times to or from Time.')
+3,pendulum,exception:ValueError:checks.py:check_pendulum,"""2013-05T13-43""",ValueError('offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24).')
+3,pendulum,exception:TypeError:interval.py:__new__,"""T13/2201-03""","TypeError(""unsupported operand type(s) for -: 'datetime.date' and 'Time'"")"
+3,pendulum,exception:TypeError:parser.py:_parse,"""PT/2120-03""","TypeError(""Date.subtract() got an unexpected keyword argument 'hours'"")"
+3,pendulum,exception:AttributeError:datetime.py:instance,"""PT/PT""","AttributeError(""'_pendulum.Duration' object has no attribute 'tzinfo'"")"
+3,sqlparse,text-changes,"""\u001f""",
+3,tinycss2,tokens-change,"""1e-2em 1\\65 3""","(['DimensionToken', 'WhitespaceToken', 'DimensionToken'], ['DimensionToken', 'WhitespaceToken', 'NumberToken'], '1e-2em 1e3')"
+3,tinycss2,text-not-stable,"""\""\\j\nb\""""","('""[bad string]\n\nb""', '""[bad string]\n\n\nb""')"
+3,tomlkit,value-differs-from-tomllib,"""[[x]]\ny = 1979-05-27T07:32:00Z\n""","({'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone(datetime.timedelta(0), 'UTC'))}]}, {'x': [{'y': datetime.datetime(1979, 5, 27, 7, 32, tzinfo=datetime.timezone.utc)}]})"
+3,tomlkit,accepts-invalid,"""t = 07:33\n""","{'t': datetime.time(7, 33)}"
+3,urllib3,url-changes,""":/a/./b""","(Url(scheme=None, auth=None, host='', port=None, path='/a/b', query=None, fragment=None), Url(scheme=None, auth=None, host=None, port=None, path='/a/b', query=None, fragment=None))"
+3,urllib3,url-not-readable,"""////\u0011""","('//%11', LocationParseError(""Failed to parse: Host '%11' contains invalid percent-encoded control character '%11'""))"

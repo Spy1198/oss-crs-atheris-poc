@@ -1,0 +1,39 @@
+project,test_strings,kind,failures,shortest_input,detail
+arrow,2506,differs-from-stdlib,9,"""2013-01-01 12:30:45.9876539""","('2013-01-01T12:30:45.987654+00:00', '2013-01-01T12:30:45.987653+00:00')"
+babel,2759,,0,,
+croniter,780,second-call:CroniterBadDateError,7,"""0 0 11 * * 0 2060""",failed to find prev date
+croniter,780,prev-then-next-differs,3,"""R R * * *""","(datetime.datetime(2026, 2, 27, 21, 36), datetime.datetime(2026, 2, 28, 13, 28), datetime.datetime(2026, 2, 28, 8, 59))"
+croniter,780,next-does-not-match,3,"""R R * * *""",2026-02-28 08:59:00
+croniter,780,skipped-a-time,1,"""R R R(10-20) * *""","(datetime.datetime(2026, 2, 27, 23, 59, 30), datetime.datetime(2026, 3, 14, 15, 19), datetime.datetime(2026, 3, 19, 6, 34))"
+cssselect,1086,,0,,
+dnspython,2555,,0,,
+httpx,1166,url-changes,2,"""HTTP://EXAMPLE.COM:80""","('http://example.com:80', 'http://example.com')"
+hyperlink,577,url-changes,135,"""%s not raised""","(URL.from_text('%s%20not%20raised'), URL.from_text('%s%20not%20raised'))"
+idna,6727,name-changes,38,"""A""","(b'A', 'a', b'a')"
+mdurl,267,format-not-stable,3,"""3ffe:2a00:100:7031::1""","('3ffe:2a00:1:100:7031:', '3ffe:2a00:7031:1:100:')"
+netaddr,1407,,0,,
+packaging,4215,,0,,
+parse,557,does-not-match-own-format:n,6,"""n""","('<{:n}>', 1234567, '<1234567>')"
+parse,557,does-not-match-own-format:5,1,"""5.5""","('<{:5.5}>', 1.5e-07, '<1.5e-07>')"
+parse,557,text-value-changes,4,"""0440""","('<{:0440}>', 'ab', '<ab0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+parse,557,does-not-match-own-format:d,2,"""05d""","('<{:05d}>', 1234567, '<1234567>')"
+parse,557,does-not-match-own-format:<,2,"""<""","('<{:<}>', '', '<>')"
+parse,557,does-not-match-own-format:>,2,""">""","('<{:>}>', '', '<>')"
+parse,557,does-not-match-own-format:^,2,"""^""","('<{:^}>', '', '<>')"
+pendulum,1236,,0,,
+sqlparse,1072,text-changes,9,"""\n""",
+tinycss2,85,,0,,
+tomlkit,1118,value-differs-from-tomllib,6,"""dt = 2018-07-22T12:34:56-05:00""","({'dt': datetime.datetime(2018, 7, 22, 12, 34, 56, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400), '-05:00'))}, {'dt': datetime.datetime(2018, 7, 22, 12, 34, 56, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400)))})"
+tomlkit,1118,accepts-invalid,2,"""a = \""\\e\""\nb = \""\""\""\\e\""\""\""\n""","{'a': '\x1b', 'b': '\x1b'}"
+tomlkit,1118,text-changes,2,"""[[products]]\nname = \""Hammer\""\n\n[foo]\n\n[bar]\n\n[[products]]\nname = \""Nail\""""","[[products]]
+name = ""Hammer""
+
+[[products]]
+name = ""Nail""
+[foo]
+
+[bar]
+
+"
+urllib3,2176,url-changes,13,""":""","(Url(scheme=None, auth=None, host='', port=None, path=None, query=None, fragment=None), Url(scheme=None, auth=None, host=None, port=None, path=None, query=None, fragment=None))"
+urllib3,2176,url-not-readable,5,"""://[fe80::1%""","('//%5Bfe80::1%25', LocationParseError(""Failed to parse: '%5Bfe80::1%25' is not a valid host or port""))"
